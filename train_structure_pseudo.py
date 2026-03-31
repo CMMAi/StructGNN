@@ -30,21 +30,21 @@ parser = ArgumentParser()
 # Dataset
 parser.add_argument('--dataset_name', dest='dataset_name', default='Static_Linear_Analysis', type=str)
 parser.add_argument('--whatAsNode', dest='whatAsNode', default='NodeAsNode_pseudo', type=str)
-parser.add_argument('--data_num', dest='data_num', default=100, type=int)
+parser.add_argument('--data_num', dest='data_num', default=2000, type=int)
 parser.add_argument('--train_ratio', dest='train_ratio', default=0.9, type=float)
 parser.add_argument('--normalization', dest='normalization', default=True, type=bool)
 
 # GNN
 parser.add_argument('--model', dest='model', default='Structure_GraphNetwork_pseudo', type=str, help='model class name. E.g., GCN, Tony_GNN, ...')
 parser.add_argument('--aggr_type', dest='aggr', default='mean', type=str)
-parser.add_argument('--hidden_dim', dest='hidden_dim', default=256, type=int)
+parser.add_argument('--hidden_dim', dest='hidden_dim', default=512, type=int)
 parser.add_argument('--dropout_p', dest='dropout_p', default=0.0, type=float)
 parser.add_argument('--gnn_dropout', dest='gnn_dropout', default='True', type=bool, help='whether dropout, default 0.5')
 parser.add_argument('--gnn_act', dest='gnn_act', default='True', type=bool, help='whether activation, default RELU')
 
 # Training
 parser.add_argument('--target', dest='target', default='all', type=str, help='which output target you are going to train, like displacement, moement, shear......')
-parser.add_argument('--epoch_num', dest='epoch_num', default=10, type=int)
+parser.add_argument('--epoch_num', dest='epoch_num', default=1000, type=int)
 parser.add_argument('--batch_size', dest='batch_size', default=1, type=int)
 parser.add_argument('--lr', dest='lr', default=5e-5, type=float)
 parser.add_argument('--loss_function', dest='loss_function', default='L1_Loss', type=str)
